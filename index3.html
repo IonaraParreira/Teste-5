@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!--1. Permite a janela ficar responsiva-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Teste de Cor</title>
+</head>
+<body>
+    <p style="color:blue;">Meu parágrafo azul.</p>
+    <div>Resultado da cor:</div>
+
+    <script>
+        // ---------------------------
+        // JAVASCRIPT: LÓGICA E FUNÇÃO
+        // ---------------------------
+
+        // Define uma função chamada ShowColor que agrupa todas as instruções
+        function ShowColor() {
+
+            // 2. SELEÇÃO DE ELEMENTOS (Entrada)
+
+            // 'const' cria uma variável. 'el' armazena o primeiro elemento <p> encontrado.
+            const el = document.querySelector("p");
+
+            // 'container' armazena o elemento <div> encontrado.
+            const container = document.querySelector("div");
+
+            // 3. OBTENÇÃO DO ESTILO (Processamento)
+
+            // 'window.getComputedStyle()' é o comando para pegar o estilo FINAL de 'el'.
+            // 'computedStyle.color' extrai a propriedade de cor ou guarda o valor da cor(ex:"rgb(0,0,255)").
+            const computedStyle = window.getComputedStyle(el);
+            
+            // 4. APLICAÇÃO E EXIBIÇÃO DO RESIULTADO (Saída)
+
+            const corEncontrada = computedStyle.color;
+
+            // Aplica a cor (corEncontrada) ao estilo do elemento <div>.
+            container.style.color = corEncontrada;
+
+            // Define o texto interno do <div> para mostrar o código da cor.
+            container.innerText = "Cor: " + computedStyle.color;}        
+        
+            // EXECUÇÃO: Chama a função para que ela execute todas as instruções acima
+        ShowColor();
+    </script>
+</body>
+</html>
